@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saturday Hangout? ☕</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffe1e1, #ffd1d1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            transition: all 0.3s ease;
+        }
+
+        h1 {
+            color: #ff5e7e;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #555;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .highlight {
+            font-weight: bold;
+            color: #ff5e7e;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .form-group {
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            color: #666;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        input[type="time"], select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ffd1d1;
+            border-radius: 10px;
+            box-sizing: border-box;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input[type="time"]:focus, select:focus {
+            border-color: #ff5e7e;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: space-around;
+            position: relative;
+            margin-top: 30px;
+            height: 50px;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .btn-primary {
+            background-color: #ff5e7e;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 94, 126, 0.4);
+            width: 100%;
+        }
+
+        #btn-yes {
+            background-color: #ff5e7e;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 94, 126, 0.4);
+        }
+
+        #btn-yes:hover, .btn-primary:hover {
+            transform: scale(1.05);
+        }
+
+        #btn-no {
+            background-color: #ececec;
+            color: #777;
+            position: absolute;
+            right: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="main-card">
+        
+        <div id="page-1">
+            <h1>Maaf ya TATA  📆</h1>
+            <p>Karena hari ini kita ngga jadi main, gimana kalau diganti <span class="highlight">Hari Sabtu</span> ya?</p>
+            <p>Mau ngga? 🥺</p>
+            
+            <div class="btn-container">
+                <button id="btn-yes" onclick="keHalamanDua()">Mau!</button>
+                <button id="btn-no" onmouseover="hindariTombol()" ontouchstart="hindariTombol(event)">Gak Mau</button>
+            </div>
+        </div>
+
+        <div id="page-2" class="hidden">
+            <h1>YEAYYYYYY KAMU MAU KEMANA NIH hehehehe ✨</h1>
+            <p>Sabtu mau kemana nih :</p>
+            
+            <div class="form-group">
+                <label for="jam">Mau keluar jam berapa?</label>
+                <input type="time" id="jam" value="16:00">
+            </div>
+
+            <div class="form-group">
+                <label for="tempat">Mau hangout kemana?</label>
+                <select id="tempat">
+                    <option value="Nongki sambil skripsian di Coffee Shop">Nongki sambil skripsian di Coffee Shop ☕</option>
+                    <option value="Nonton bioskop & Makan malam">Nonton bioskop + Makan malam 🎬</option>
+                    <option value="Main Playstation VVIP">Main Playstation Sampe pagiii 🎮</option>
+                    <option value="Pergi ke curug">Pergi ke curugggg 🚗</option>
+                </select>
+            </div>
+
+            <button class="btn-primary" onclick="kirimJawaban()" style="margin-top: 15px;">Konfirmasi Jadwal 🚀</button>
+        </div>
+
+        <div id="page-success" class="hidden">
+            <h1 style="font-size: 30px;">Yeayyyyy FIX YA TATAA NANTI JANGAN LUPA SS KIRIM KE AKU 🥰</h1>
+            <p style="font-size: 18px; margin-top: 20px;" id="teks-sukses"></p>
+            <div style="font-size: 50px; margin-top: 20px;">🚗💨</div>
+        </div>
+
+    </div>
+
+    <script>
+        function hindariTombol(e) {
+            if (e) e.preventDefault(); // Mencegah klik tidak sengaja di HP
+            
+            const btnNo = document.getElementById('btn-no');
+            
+            // Mengurangi area random agar tombol tidak kabur keluar batas layar HP
+            const x = Math.random() * (window.innerWidth - btnNo.clientWidth - 40);
+            const y = Math.random() * (window.innerHeight - btnNo.clientHeight - 40);
+            
+            btnNo.style.position = 'fixed';
+            btnNo.style.left = Math.max(10, x) + 'px';
+            btnNo.style.top = Math.max(10, y) + 'px';
+        }
+
+        function keHalamanDua() {
+            document.getElementById('page-1').classList.add('hidden');
+            document.getElementById('page-2').classList.remove('hidden');
+            
+            const btnNo = document.getElementById('btn-no');
+            btnNo.style.position = 'absolute';
+            btnNo.style.left = 'auto';
+            btnNo.style.top = 'auto';
+        }
+
+        function kirimJawaban() {
+            const jam = document.getElementById('jam').value;
+            const tempat = document.getElementById('tempat').value;
+
+            document.getElementById('page-2').classList.add('hidden');
+            document.getElementById('page-success').classList.remove('hidden');
+
+            document.getElementById('teks-sukses').innerText = `Fix ya! Sampai ketemu hari Sabtu jam ${jam} buat "${tempat}"! 🙌✨`;
+        }
+    </script>
+
+</body>
+</html>
